@@ -14,7 +14,7 @@ public class Alien {
 //    @Transient  //Will not store data of this in DB
     private String tech;
 
-    @ManyToMany
+    @OneToMany(fetch = FetchType.EAGER)
     private List<Laptop> laptop;
 
     public int getAid() {

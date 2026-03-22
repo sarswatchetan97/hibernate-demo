@@ -9,8 +9,6 @@ public class Laptop {
     private String brand;
     private String model;
     private int ram;
-    @ManyToMany(mappedBy = "laptop")
-    private List<Alien> alien;
 
     public String getBrand() {
         return brand;
@@ -44,13 +42,13 @@ public class Laptop {
         this.model = model;
     }
 
-    public List<Alien> getAlien() {
-        return alien;
-    }
-
-    public void setAlien(List<Alien> alien) {
-        this.alien = alien;
-    }
+//    public List<Alien> getAlien() {
+//        return alien;
+//    }
+//
+//    public void setAlien(List<Alien> alien) {
+//        this.alien = alien;
+//    }
 
     @Override
     public String toString() {
