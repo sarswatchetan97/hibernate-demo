@@ -63,13 +63,13 @@ public class Main {
 //        a2.setLaptop(Arrays.asList(l3));
 //        a3.setLaptop(List.of(l1));
 
-        SessionFactory sessionFactory = new Configuration()
-                .addAnnotatedClass(Alien.class)
-                .addAnnotatedClass(Laptop.class)
-                .configure().buildSessionFactory();
-
-
-        Session session = sessionFactory.openSession();
+//        SessionFactory sessionFactory = new Configuration()
+//                .addAnnotatedClass(Alien.class)
+//                .addAnnotatedClass(Laptop.class)
+//                .configure().buildSessionFactory();
+//
+//
+//        Session session = sessionFactory.openSession();
 
 //        Transaction transaction = session.beginTransaction();
 
@@ -99,22 +99,22 @@ public class Main {
 
         //Select * from laptop where ram = 32 -> sql
         //from laptop where ram = 32 -> hql
-        String brand = "Asus";
+//        String brand = "Asus";
 
 //        Query query = session.createQuery("from Laptop where ram = 32 and brand like 'Asus'", Laptop.class);
-        Query query = session.createQuery("select brand, model from Laptop where brand like ?1");
-        query.setParameter(1, brand);
+//        Query query = session.createQuery("select brand, model from Laptop where brand like ?1");
+//        query.setParameter(1, brand);
 //        List<String> laptops = query.getResultList();
-        List<Object[]> laptops = query.getResultList();
+//        List<Object[]> laptops = query.getResultList();
 //        System.out.println(laptops);
 //        Laptop laptopDetails = session.get(Laptop.class, 103);
 //        System.out.println(laptopDetails);
 
-        for(Object[] data : laptops) {
-            System.out.println(data[0] + " " + data[1]);
-        }
-
-        session.close();
+//        for(Object[] data : laptops) {
+//            System.out.println(data[0] + " " + data[1]);
+//        }
+//
+//        session.close();
 
 //        Session session1 = sessionFactory.openSession();
 
@@ -122,6 +122,25 @@ public class Main {
 //        System.out.println(a5);
 
 //        session1.close();
-        sessionFactory.close();
+//        sessionFactory.close();
+
+        SessionFactory sf = new Configuration()
+                .addAnnotatedClass(Laptop.class)
+                .addAnnotatedClass(Alien.class)
+                .configure().buildSessionFactory();
+
+        Session session = sf.openSession();
+
+        Laptop l1 = session.get(Laptop.class, 102);
+        System.out.println(l1);
+        session.close();
+
+        Session session1 = sf.openSession();
+
+        Laptop l2 = session1.get(Laptop.class, 102);
+        System.out.println(l2);
+
+        session1.close();
+        sf.close();
     }
 }
